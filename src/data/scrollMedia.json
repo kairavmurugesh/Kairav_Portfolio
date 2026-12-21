@@ -1,0 +1,14 @@
+{
+  "tennis": {
+    "name": "tennis",
+    "width": 360,
+    "height": 624,
+    "count": 126
+  },
+  "training": {
+    "name": "training",
+    "width": 360,
+    "height": 640,
+    "count": 190
+  }
+}

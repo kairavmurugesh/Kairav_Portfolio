@@ -1,0 +1,203 @@
+[
+  {
+    "slug": "kai",
+    "name": "KAI — Know And Improve",
+    "headline": "I WANTED WHOOP. THEN I QUESTIONED WHY.",
+    "description": "Your smartwatch already collects valuable information. KAI explores how recovery, sleep, activity, stress, and longer-term trends can be brought together to help people understand their health data more clearly. An evolving iOS prototype, built around the idea that technology should work with the devices people already own.",
+    "stack": [
+      "Swift",
+      "SwiftUI",
+      "SwiftData",
+      "HealthKit",
+      "Native iOS"
+    ],
+    "status": "In Development",
+    "area": "Wearable health data",
+    "art": "health",
+    "image": "/images/projects/kai-health.webp",
+    "motivation": "Playing competitive tennis and training regularly made me curious about what WHOOP could tell me about recovery, sleep, and strain. My Apple Watch was already collecting relevant measurements. I wanted to find out whether a native app could put those signals in context.",
+    "implementation": "HealthKit supplies sleep, HRV, resting heart rate, blood oxygen, and activity data when access is granted. KAI evaluates daily signals against personalized baselines, combines them into experimental wellness indicators, and surfaces historical trends in SwiftUI. Daily records are persisted with SwiftData.",
+    "categories": [
+      "iOS"
+    ],
+    "interaction": "The prototype is designed around reviewing sleep, recovery, activity, stress, and longer-term trends alongside one another.",
+    "challenge": "Data coverage varies by device, permissions, and wear time. These experimental wellness indicators are intended for personal interpretation and have no clinical validation.",
+    "decisions": [
+      [
+        "Interpret existing data",
+        "Build a software layer around the measurements already available from Apple Watch."
+      ],
+      [
+        "Use personal baselines",
+        "Compare dynamic signals like HRV and resting heart rate against the user’s history."
+      ],
+      [
+        "Keep the signals inspectable",
+        "Give recovery, sleep, stress, and strain their own screens alongside a shared overview."
+      ]
+    ],
+    "video": "/images/projects/kai-health.mp4",
+    "alt": "KAI — Know And Improve demonstration"
+  },
+  {
+    "slug": "vision-driving",
+    "name": "Vision Driving",
+    "headline": "WHAT IF YOUR HANDS WERE THE CONTROLLER?",
+    "description": "A webcam becomes your steering wheel. Vision Driving translates natural wrist movements into real-time vehicle controls, turning a familiar driving game into an experiment in human-computer interaction.",
+    "stack": [
+      "React",
+      "Vite",
+      "JavaScript",
+      "MediaPipe"
+    ],
+    "repo": "https://github.com/kairavmurugesh/vision-driving",
+    "area": "Gesture-controlled simulation",
+    "art": "driving",
+    "image": "/images/projects/vision-driving.webp",
+    "motivation": "Can a hand gesture take the place of a traditional driving controller?",
+    "implementation": "The webcam feeds the MediaPipe hand tracker. The controller interprets landmark positions as steering input and smooths the movement before sending it to the scene. The driving scene moves obstacles, checks collisions, and updates game state.",
+    "challenge": "Hand visibility, camera angle, and lighting affect tracking. The steering response has to stay usable when the input moves unevenly.",
+    "categories": [
+      "Computer Vision",
+      "Interactive Experiences"
+    ],
+    "placeholder": "/images/vision-driving-placeholder.webp",
+    "interaction": "Move your wrists in view of the webcam to steer the virtual vehicle.",
+    "decisions": [
+      [
+        "Smooth steering",
+        "Filter the noisy input before applying it to the wheel."
+      ],
+      [
+        "Show the input",
+        "The webcam feed and steering indicator make the input visible beside the game."
+      ],
+      [
+        "Separate control and gameplay",
+        "Keep tracking separate from obstacle movement and collision handling."
+      ]
+    ],
+    "video": "/images/projects/vision-driving.mp4",
+    "alt": "Vision Driving demonstration"
+  },
+  {
+    "slug": "kinetic-audio",
+    "name": "KAI — Kinetic Audio Interface",
+    "headline": "YOUR HANDS AREN'T ALWAYS FREE.",
+    "description": "Navigate Apple Music with head movements detected by compatible AirPods.",
+    "stack": [
+      "SwiftUI",
+      "Core Motion",
+      "MediaPlayer",
+      "iOS"
+    ],
+    "area": "Head-motion music controls",
+    "art": "audio",
+    "categories": [
+      "iOS",
+      "Interactive Experiences"
+    ],
+    "motivation": "I wanted to seek through music while my hands were occupied, without reaching for my phone each time.",
+    "implementation": "Core Motion provides head-motion data. Double nodding arms Seek Mode for seven seconds and captures the current head direction as centre. A left or right turn seeks ten seconds using MediaPlayer. Returning to centre allows another gesture while the window is open.",
+    "interaction": "Double nod to arm Seek Mode. Turn left or right to rewind or advance.",
+    "challenge": "Motion controls operate while the app is in the foreground. Playback requires Apple Music and an active track. This is a focused prototype for compatible headphones.",
+    "decisions": [
+      [
+        "Require intent",
+        "A double nod arms seeking so ordinary head motion is less likely to trigger it."
+      ],
+      [
+        "Use a timed window",
+        "Seek Mode automatically locks after seven seconds."
+      ],
+      [
+        "Require recentring",
+        "Returning to centre makes separate turns distinguishable."
+      ]
+    ],
+    "image": "/images/projects/kinetic-audio.webp",
+    "video": "/images/projects/kinetic-audio.mp4",
+    "alt": "KAI — Kinetic Audio Interface demonstration"
+  },
+  {
+    "slug": "airread",
+    "name": "AirRead",
+    "headline": "WHAT IF THE SPACE BETWEEN YOU AND THE SCREEN BECAME THE INTERFACE?",
+    "description": "Reading should not always require reaching for a mouse or keyboard. AirRead explores a different approach: navigating digital documents through simple hand gestures, using computer vision to make interaction more natural.",
+    "stack": [
+      "Python",
+      "OpenCV",
+      "MediaPipe Hand Landmarker",
+      "PyAutoGUI"
+    ],
+    "repo": "https://github.com/kairavmurugesh/airread",
+    "area": "Touch-free document navigation",
+    "art": "reading",
+    "image": "/images/projects/airread.webp",
+    "motivation": "While studying PDFs, reaching for the mouse or trackpad repeatedly broke my concentration. I wanted to explore using hand gestures for the most common reading actions.",
+    "implementation": "OpenCV captures webcam frames and MediaPipe Hand Landmarker extracts landmarks. Gesture rules distinguish scrolling and zooming. PyAutoGUI sends the mapped input to the active viewer, with throttling and scroll priority to avoid overlapping actions.",
+    "challenge": "The project roadmap identifies tracking stability and support for additional gestures as areas for further work.",
+    "categories": [
+      "Computer Vision",
+      "Interactive Experiences"
+    ],
+    "interaction": "Make a supported hand gesture in view of the camera to navigate a document.",
+    "decisions": [
+      [
+        "Keep the reader familiar",
+        "Send navigation actions to the open document viewer."
+      ],
+      [
+        "Give scroll priority",
+        "A scroll gesture blocks zoom recognition for that moment."
+      ],
+      [
+        "Throttle actions",
+        "Space out repeated scroll and zoom commands."
+      ]
+    ],
+    "video": "/images/projects/airread.mp4",
+    "alt": "AirRead demonstration"
+  },
+  {
+    "slug": "vision-arcade",
+    "name": "Vision Arcade",
+    "headline": "PLAY OUTSIDE THE BUTTONS.",
+    "description": "Inspired by the energy of real-world arcades, Vision Arcade turns your hands into the interface. It explores how movement, cameras, and interactive games can create experiences that feel more physical and engaging.",
+    "stack": [
+      "HTML",
+      "CSS",
+      "JavaScript",
+      "MediaPipe",
+      "Browser APIs"
+    ],
+    "repo": "https://github.com/kairavmurugesh/vision-arcade",
+    "area": "Hand-controlled browser games",
+    "art": "arcade",
+    "image": "/images/projects/vision-arcade.webp",
+    "motivation": "Games provide a playful way to explore what changes when hand movement becomes the input.",
+    "implementation": "MediaPipe extracts hand landmarks from the webcam. JavaScript maps the tracked position and gesture state into game controls. A requestAnimationFrame loop advances individual games, draws feedback, and updates scores and timers where used.",
+    "challenge": "The project roadmap identifies improving gesture detection and optimizing performance as areas for further work.",
+    "categories": [
+      "Computer Vision",
+      "Interactive Experiences"
+    ],
+    "interaction": "Move your hands in view of the camera to control the browser games.",
+    "decisions": [
+      [
+        "Share camera input",
+        "Reuse the tracking layer across game modes."
+      ],
+      [
+        "Design for visible feedback",
+        "Show the hand overlay and on-screen game state together."
+      ],
+      [
+        "Separate each game loop",
+        "Keep each mode’s rules and scoring independent."
+      ]
+    ],
+    "video": "/images/projects/vision-arcade.mp4",
+    "alt": "Vision Arcade demonstration"
+  }
+]

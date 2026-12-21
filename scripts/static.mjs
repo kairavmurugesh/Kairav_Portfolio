@@ -12,7 +12,7 @@ const headline = 'EVERYTHING STARTS WITH WHY.'
 const github = 'https://github.com/kairavmurugesh'
 const linkedin = 'https://www.linkedin.com/in/kairav-murugesh-017403366/'
 const projectPath = project => '/projects/' + project.slug + '/'
-const urls = ['/', '/projects/', ...projects.map(projectPath)]
+const urls = ['/', ...projects.map(projectPath)]
 const escape = value => value.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;')
 const jsonLd = payload => '<script type="application/ld+json">' + JSON.stringify(payload).replaceAll('<', '\\u003c') + '</script>'
 const projectLinks = items => '<ul>' + items.map(item => '<li><a href="' + escape(projectPath(item)) + '">' + escape(item.name) + '</a></li>').join('') + '</ul>'
@@ -46,18 +46,19 @@ const person = {
 
 await writeFile('dist/index.html', page({
   path: '/',
-  title: name + ' — Engineering Portfolio',
+  title: name,
   description: 'Kairav G.M., a Computer Science & Engineering undergraduate at Woxsen University, explores software, computer vision, and natural interaction.',
   schema: person,
-  content: '<main class="shell detail-page"><p>' + name + '</p><h1>' + headline + '</h1><p>An engineer driven by curiosity and creation. Computer Science &amp; Engineering Undergraduate at Woxsen University.</p><section><h2>Things I’ve Built.</h2>' + projectLinks(projects) + '</section></main>',
+  content: '<main class="shell detail-page"><p>' + name + '</p><h1>' + headline + '</h1><p>Computer Science and Engineering student at Woxsen University.</p><section><h2>Things I’ve Built.</h2>' + projectLinks(projects) + '</section></main>',
 }))
 
 await mkdir('dist/projects', { recursive: true })
 await writeFile('dist/projects/index.html', page({
-  path: '/projects/',
-  title: 'The Work — ' + name,
-  description: 'A closer look at what Kairav G.M. has been building, from computer vision and gesture-controlled games to iOS.',
-  content: '<main class="shell detail-page"><h1>The Work.</h1><p>A closer look at what I’ve been building.</p>' + projectLinks(projects) + '</main>',
+  path: '/#work',
+  title: 'Selected Projects — ' + name,
+  description: 'Selected projects by Kairav G.M.',
+  content: '<main class="shell detail-page"><a href="/#work">Browse selected projects</a></main>',
+  missing: true,
 }))
 
 for (const project of projects) {
@@ -67,11 +68,11 @@ for (const project of projects) {
     '@type': 'BreadcrumbList',
     itemListElement: [
       { '@type': 'ListItem', position: 1, name: 'Home', item: origin + '/' },
-      { '@type': 'ListItem', position: 2, name: 'Projects', item: origin + '/projects/' },
+      { '@type': 'ListItem', position: 2, name: 'Projects', item: origin + '/#work' },
       { '@type': 'ListItem', position: 3, name: project.name, item: origin + path },
     ],
   } : undefined
-  const content = '<main class="shell detail-page"><a href="/projects/">Back to All Projects</a><p>' + escape(project.name) + '</p><h1>' + escape(project.headline) + '</h1><p>' + escape(project.description) + '</p><section><h2>Implementation</h2><p>' + escape(project.implementation) + '</p></section><section><h2>Related projects</h2>' + projectLinks(projects.filter(item => item !== project)) + '</section></main>'
+  const content = '<main class="shell detail-page"><a href="/#work">Back to Projects</a><p>' + escape(project.name) + '</p><h1>' + escape(project.headline) + '</h1><p>' + escape(project.description) + '</p><section><h2>Implementation</h2><p>' + escape(project.implementation) + '</p></section><section><h2>Related projects</h2>' + projectLinks(projects.filter(item => item !== project)) + '</section></main>'
   await mkdir('dist' + path, { recursive: true })
   await writeFile('dist' + path + 'index.html', page({ title: project.name + ' — ' + name, description: project.description, path, schema, content }))
 }

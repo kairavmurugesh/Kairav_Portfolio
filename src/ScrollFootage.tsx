@@ -12,8 +12,8 @@ const scenes = {
   tennis: {
     id: 'beyond',
     label: 'Beyond code / Tennis',
-    heading: 'Built for the next point.',
-    description: 'Competing in national-level tennis taught me to reset after mistakes and stay composed under pressure.',
+    heading: 'BEYOND THE BASELINE.',
+    description: 'Competitive tennis has shaped how I approach pressure, preparation and progress. The court is where I learned to adapt, compete and keep improving.',
     caption: 'A serve and the point that follows.',
     poster: '/images/personal/tennis-scroll-poster.webp',
     alt: 'Kairav serving and moving into the next shot on a blue tennis court',
@@ -21,8 +21,8 @@ const scenes = {
   training: {
     id: 'fitness',
     label: 'Beyond code / Strength training',
-    heading: 'CONSISTENCY COMPOUNDS.',
-    description: 'Training taught me to think in weeks and months. Progress came from showing up, building strength, and learning from each session.',
+    heading: 'SHOW UP. REPEAT.',
+    description: "Progress rarely happens all at once. It's built through repeated effort, consistent training and the decision to keep showing up.",
     caption: 'Bench press footage from a regular training session.',
     poster: '/images/personal/training-scroll-poster.webp',
     alt: 'Kairav completing a bench press set during strength training',
@@ -138,7 +138,7 @@ export function ScrollFootage({ scene }: { scene: keyof typeof media }) {
           <img src={info.poster} alt={info.alt} width={source.width} height={source.height} loading="lazy" />
           {!reduced && <canvas ref={canvas} width={source.width} height={source.height} aria-hidden="true" />}
         </div>
-        <figcaption>{info.caption}</figcaption>
+        <figcaption>{info.caption}{scene === 'training' && <span className="footage-closing mono">CONSISTENCY COMPOUNDS.</span>}</figcaption>
       </figure>
     </div>
   </section>

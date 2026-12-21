@@ -14,14 +14,14 @@ export function useMedia(query: string) {
   return matches
 }
 
-export function Reveal({ children, stagger = 0, immediate = false }: { children: ReactNode; stagger?: number; immediate?: boolean }) {
+export function Reveal({ children, stagger = 0, immediate = false, delay = 0 }: { children: ReactNode; stagger?: number; immediate?: boolean; delay?: number }) {
   const reduced = useMedia('(prefers-reduced-motion: reduce)')
-  return reduced ? <div>{children}</div> : <AnimatedContent distance={11} duration={0.35} initialOpacity={0.65} stagger={stagger} trigger={immediate ? 'mount' : 'scroll'}>{children}</AnimatedContent>
+  return reduced ? <div>{children}</div> : <AnimatedContent distance={11} duration={0.35} initialOpacity={0.65} stagger={stagger} delay={delay} trigger={immediate ? 'mount' : 'scroll'}>{children}</AnimatedContent>
 }
 
-export function Heading({ as: Tag, text, className, immediate = false }: { as: 'h1' | 'h2' | 'h3'; text: string; className?: string; immediate?: boolean }) {
+export function Heading({ as: Tag, text, className, immediate = false, emphasis = false }: { as: 'h1' | 'h2' | 'h3'; text: string; className?: string; immediate?: boolean; emphasis?: boolean }) {
   const reduced = useMedia('(prefers-reduced-motion: reduce)')
-  return reduced ? <Tag className={className}>{text}</Tag> : <SplitText tag={Tag} text={text} className={className} textAlign="left" duration={0.42} delay={26} splitType="words" rootMargin="0px" mask="words" trigger={immediate ? 'load' : 'view'} />
+  return reduced ? <Tag className={className}>{text}</Tag> : <SplitText tag={Tag} text={text} className={className} textAlign="left" duration={emphasis ? .58 : .42} delay={emphasis ? 52 : 26} splitType="words" rootMargin="0px" from={{ y: emphasis ? 9 : 7, opacity: .7 }} to={{ y: 0, opacity: 1 }} trigger={immediate ? 'load' : 'view'} />
 }
 
 const glyphs = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789'

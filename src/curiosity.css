@@ -1,0 +1,71 @@
+.portfolio-finale {
+  --finale-ink: #171717;
+  --finale-paper: #F8F8F5;
+  --finale-accent: #C6F432;
+  background: var(--finale-paper);
+  color: var(--finale-ink);
+}
+.portfolio-finale :focus-visible { outline: 2px solid var(--finale-accent); outline-offset: 4px; }
+.curiosity { background: var(--finale-paper); color: var(--finale-ink); }
+main #exploring::before { display: none; }
+.finale-opening {
+  border-top: 1px solid #a5a5a5;
+  padding-block: clamp(38px, 5.5vw, 76px);
+}
+.finale-opening > h2 {
+  max-width: 23ch;
+  margin-block: 14px clamp(25px, 4vw, 54px);
+  font-size: clamp(2.05rem, 4.65vw, 4.9rem);
+  font-weight: 750;
+  line-height: 1.08;
+  letter-spacing: -.045em;
+  text-wrap: balance;
+}
+.finale-beats { max-width: 940px; list-style: none; margin: 0; padding: 0; }
+.finale-beat {
+  --rule-length: 1;
+  position: relative;
+  padding-block: clamp(15px, 2vw, 28px);
+  overflow: clip;
+  font-size: clamp(1.2rem, 2.45vw, 2.65rem);
+  font-weight: 650;
+  letter-spacing: -.03em;
+  line-height: 1.26;
+}
+.finale-beat::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: 1px;
+  background: #a5a5a5;
+  transform: scaleX(var(--rule-length));
+  transform-origin: left;
+}
+.finale-observation { display: block; }
+.finale-beat .shared-words { color: #585858; }
+.finale-dark { background: var(--finale-ink); color: #FFFFFF; }
+.finale-next { --closing-rule: 1; padding-block: clamp(40px, 6vw, 90px) 0; }
+.finale-next h3 {
+  max-width: 27ch;
+  margin: 0;
+  font-size: clamp(1.2rem, 2.8vw, 2.6rem);
+  font-weight: 650;
+  letter-spacing: -.03em;
+  line-height: 1.16;
+}
+.finale-next::after {
+  content: '';
+  display: block;
+  width: clamp(56px, 15vw, 192px);
+  height: 2px;
+  margin-top: clamp(15px, 2.5vw, 30px);
+  background: var(--finale-accent);
+  transform: scaleX(var(--closing-rule, 1));
+  transform-origin: left;
+}
+.portfolio-finale #contact { padding-top: clamp(28px, 5vw, 68px); }
+.portfolio-finale #contact .section-heading h2 { font-size: clamp(2.25rem, 6.25vw, 6.6rem); max-width: 20ch; line-height: 1.07; }
+.portfolio-finale #contact .section-heading p, .portfolio-finale #contact .social-links a { color: #D0D0D0; }
+.portfolio-finale #contact .social-links a:hover, .portfolio-finale #contact .eyebrow { color: var(--finale-accent); }
+body:has(.portfolio-finale:hover, .identity-hero:hover, .about-story:hover) .global-glow { opacity: 0; }
+

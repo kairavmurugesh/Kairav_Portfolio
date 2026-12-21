@@ -6,6 +6,7 @@ declare const AnimatedContent: ComponentType<{
   duration?: number
   initialOpacity?: number
   stagger?: number
+  delay?: number
   trigger?: string
 }>
 export default AnimatedContent

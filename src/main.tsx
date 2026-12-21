@@ -3,10 +3,12 @@ import { createRoot } from 'react-dom/client'
 import { flushSync } from 'react-dom'
 import { gsap } from 'gsap'
 import Portfolio, { Footer, GlobalGlow, Navbar } from './Portfolio'
-import { AllProjects, ProjectDetail } from './Projects'
+import { ProjectDetail } from './Projects'
 import { projects } from './ProjectVisual'
 import './styles.css'
+import { Analytics } from "@vercel/analytics/react"
 
+if (/^\/projects\/?$/.test(location.pathname)) history.replaceState(history.state, '', '/#work')
 const currentLocation = () => ({ path: location.pathname.replace(/\/+$/, ''), hash: location.hash })
 let routeSequence = 0
 const nextKey = () => Date.now() + ':' + routeSequence++
@@ -15,13 +17,11 @@ const restorePositions = new Map<string, number>()
 function App() {
   const [route, setRoute] = useState(currentLocation)
   const project = projects.find(item => route.path === '/projects/' + item.slug)
-  const isIndex = route.path === '/projects'
   const home = route.path === ''
 
   useEffect(() => {
-    const title = project ? project.name : isIndex ? 'The Work' : home ? 'Engineering Portfolio' : 'Page unavailable'
-    document.title = home ? 'Kairav G.M. — ' + title : title + ' — Kairav G.M.'
-  }, [project, isIndex, home])
+    document.title = home ? 'Kairav G.M.' : (project?.name ?? 'Page unavailable') + ' — Kairav G.M.'
+  }, [project, home])
 
   useEffect(() => {
     let key = history.state?.portfolioKey || nextKey()
@@ -78,6 +78,10 @@ function App() {
       if (!link || link.target || link.hasAttribute('download')) return
       const url = new URL(link.href)
       if (url.origin !== location.origin) return
+      if (/^\/projects\/?$/.test(url.pathname)) {
+        url.pathname = '/'
+        url.hash = 'work'
+      }
       const destination = { path: url.pathname.replace(/\/+$/, ''), hash: url.hash }
       const samePage = destination.path === currentPath
       if (samePage && !destination.hash) return
@@ -143,11 +147,16 @@ function App() {
     <GlobalGlow />
     {home ? <Portfolio /> : <>
       <Navbar detail />
-      {isIndex ? <AllProjects /> : project ? <ProjectDetail key={project.slug} project={project} /> :
-        <main id="main" className="shell detail-page missing" tabIndex={-1}><div className="eyebrow mono">404</div><h1>Page unavailable.</h1><p>This page may have moved. You can find the current projects in the portfolio.</p><a className="button button-primary" href="/projects/">Explore the projects</a></main>}
+      {project ? <ProjectDetail key={project.slug} project={project} /> :
+        <main id="main" className="shell detail-page missing" tabIndex={-1}><div className="eyebrow mono">404</div><h1>Page unavailable.</h1><p>This page may have moved. You can find the current projects in the portfolio.</p><a className="button button-primary" href="/#work">Explore the projects</a></main>}
       <Footer />
     </>}
   </>
 }
 
-createRoot(document.getElementById('root')!).render(<App />)
+createRoot(document.getElementById('root')!).render(
+  <>
+    <App />
+    <Analytics />
+  </>
+)

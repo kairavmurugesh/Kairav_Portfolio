@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react'
+import { lazy, Suspense, useEffect, useRef, useState } from 'react'
 import { ArrowLeft, ArrowUpRight, Github } from 'lucide-react'
 import { Heading, MagneticLink, Scramble, useMedia } from './Motion'
 import { ProjectVisual, projectPath, projects, type Project } from './ProjectVisual'
@@ -80,14 +80,14 @@ function useCenteredVideo(results: Project[], enabled: boolean) {
   return root
 }
 
-function ProjectRows({ results, indexPage = false }: { results: Project[]; indexPage?: boolean }) {
+export function ProjectGallery() {
   const motion = useMedia('(prefers-reduced-motion: no-preference)')
   const [paused, setPaused] = useState(false)
   const [highlight, setHighlight] = useState(false)
-  const root = useCenteredVideo(results, motion && !paused)
+  const root = useCenteredVideo(projects, motion && !paused)
   return <>
     {motion && <div className="project-playback"><button type="button" onClick={() => setPaused(value => !value)}>{paused ? 'Resume video previews' : 'Pause video previews'}</button></div>}
-    <div ref={root} className="project-wall project-rows">{results.map(project => <article className="project-row" key={project.slug} data-transition-scope>
+    <div ref={root} className="project-wall project-rows">{projects.map(project => <article className="project-row" key={project.slug} data-transition-scope>
       <a className="project-row-media" href={projectPath(project)} data-open-project={project.slug} aria-label={'View ' + project.name}
         onFocus={project.art === 'health' ? () => setHighlight(true) : undefined}
         onBlur={project.art === 'health' ? () => setHighlight(false) : undefined}>
@@ -97,8 +97,8 @@ function ProjectRows({ results, indexPage = false }: { results: Project[]; index
         </Suspense></div>}
       </a>
       <div className="project-row-copy">
-        <div className="wall-meta mono"><span>{String(projects.indexOf(project) + 1).padStart(2, '0')}</span>{indexPage ? project.categories.join(' · ') : project.area}{project.status && ' / ' + project.status}</div>
-        <Heading as={indexPage ? 'h2' : 'h3'} text={project.name} immediate />
+        <div className="wall-meta mono"><span>{String(projects.indexOf(project) + 1).padStart(2, '0')}</span>{project.area}</div>
+        <Heading as="h3" text={project.name} immediate />
         <p className="exhibition-headline">{project.headline}</p>
         <p>{project.description}</p>
         <Stack project={project} /><ProjectAction project={project} />
@@ -107,28 +107,10 @@ function ProjectRows({ results, indexPage = false }: { results: Project[]; index
   </>
 }
 
-let lastFilter = 'All'
-
-export function ProjectGallery() {
-  return <ProjectRows results={projects} />
-}
-
-const filters = ['All', 'Computer Vision', 'Interactive Experiences', 'iOS']
-export function AllProjects() {
-  const [filter, setFilter] = useState(lastFilter)
-  const results = useMemo(() => projects.filter(project => filter === 'All' || project.categories.includes(filter)), [filter])
-  return <main className="shell detail-page all-projects" id="main" tabIndex={-1}>
-    <header className="detail-heading"><div className="eyebrow mono">Project index</div><Heading as="h1" text="The Work." immediate /><p>A closer look at what I've been building.</p></header>
-    <div className="project-filters" role="group" aria-label="Filter projects">{filters.map(item => <button type="button" key={item} aria-pressed={item === filter} onClick={() => { lastFilter = item; setFilter(item) }}>{item}</button>)}</div>
-    <p className="sr-only" role="status">{results.length} projects</p>
-    <ProjectRows results={results} indexPage />
-  </main>
-}
-
 export function ProjectDetail({ project }: { project: Project }) {
   const index = projects.indexOf(project)
   return <main className="shell detail-page project-detail" id="main" tabIndex={-1}>
-    <a className="back-link" href="/projects/"><ArrowLeft size={17} /> Back to All Projects</a>
+    <a className="back-link" href="/#work"><ArrowLeft size={17} /> Back to Projects</a>
     <CaseStory project={project} index={index} />
     <CaseNarrative project={project} />
     {project.repo && <a className="button button-primary" href={project.repo} target="_blank" rel="noreferrer"><Github size={19} /> View source on GitHub</a>}

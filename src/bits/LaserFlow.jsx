@@ -421,7 +421,7 @@ export const LaserFlow = ({
   surfaceRef,
   beamPosition = 0.6,
   surfaceLevel = 1,
-  color = '#3847ff',
+  color = '#C6F432',
   intensity = 1.8,
   beamWidth = 1.5,
   flare = 1.5,
@@ -571,7 +571,7 @@ export const LaserFlow = ({
     const toRgb = value => {
       if (!probeContext) return [0.22, 0.28, 1];
       probeContext.clearRect(0, 0, 1, 1);
-      probeContext.fillStyle = '#3847ff';
+      probeContext.fillStyle = '#C6F432';
       probeContext.fillStyle = value;
       probeContext.fillRect(0, 0, 1, 1);
       const [r, g, b] = probeContext.getImageData(0, 0, 1, 1).data;

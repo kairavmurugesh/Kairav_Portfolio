@@ -298,7 +298,7 @@ const fromHsv = (hue, saturation, value) => {
 };
 
 const GlowCursor = ({
-  color = '#5f8bff',
+  color = '#C6F432',
   secondaryColor,
   intensity = 1.3,
   trailWidth = 3,

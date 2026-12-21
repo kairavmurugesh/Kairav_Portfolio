@@ -387,7 +387,7 @@ const nearestOn = (path, x, y) => {
 
 const ElectricBorder = ({
   children,
-  color = '#7df9ff',
+  color = '#C6F432',
   glowColor,
   speed = 1,
   chaos = 0.5,

@@ -6,16 +6,16 @@ import './StarBorder.css';
 
 const THEMES = {
   dark: {
-    surface: '#0c0c0f',
+    surface: '#171717',
     text: '#fafafa',
     track: 'rgba(255, 255, 255, 0.1)',
     light: '#ffffff'
   },
   light: {
     surface: '#ffffff',
-    text: '#18181b',
+    text: '#171717',
     track: 'rgba(24, 24, 27, 0.12)',
-    light: '#18181b'
+    light: '#171717'
   }
 };
 

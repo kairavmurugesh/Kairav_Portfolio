@@ -3,7 +3,7 @@
     "slug": "kai",
     "name": "KAI — Know And Improve",
     "headline": "I WANTED WHOOP. THEN I QUESTIONED WHY.",
-    "description": "Your smartwatch already collects valuable information. KAI explores how recovery, sleep, activity, stress, and longer-term trends can be brought together to help people understand their health data more clearly. An evolving iOS prototype, built around the idea that technology should work with the devices people already own.",
+    "description": "An iOS prototype that puts Apple Watch sleep, activity and recovery data in context using personal baselines.",
     "stack": [
       "Swift",
       "SwiftUI",
@@ -43,7 +43,7 @@
     "slug": "vision-driving",
     "name": "Vision Driving",
     "headline": "WHAT IF YOUR HANDS WERE THE CONTROLLER?",
-    "description": "A webcam becomes your steering wheel. Vision Driving translates natural wrist movements into real-time vehicle controls, turning a familiar driving game into an experiment in human-computer interaction.",
+    "description": "A webcam-controlled driving game that maps hand landmarks to steering and filters jitter before it reaches the wheel.",
     "stack": [
       "React",
       "Vite",
@@ -84,7 +84,7 @@
     "slug": "kinetic-audio",
     "name": "KAI — Kinetic Audio Interface",
     "headline": "YOUR HANDS AREN'T ALWAYS FREE.",
-    "description": "Navigate Apple Music with head movements detected by compatible AirPods.",
+    "description": "An iOS prototype that uses motion from compatible AirPods to seek through Apple Music tracks.",
     "stack": [
       "SwiftUI",
       "Core Motion",
@@ -123,7 +123,7 @@
     "slug": "airread",
     "name": "AirRead",
     "headline": "WHAT IF THE SPACE BETWEEN YOU AND THE SCREEN BECAME THE INTERFACE?",
-    "description": "Reading should not always require reaching for a mouse or keyboard. AirRead explores a different approach: navigating digital documents through simple hand gestures, using computer vision to make interaction more natural.",
+    "description": "A Python tool that maps webcam hand gestures to scrolling and zooming in an open document viewer.",
     "stack": [
       "Python",
       "OpenCV",
@@ -163,7 +163,7 @@
     "slug": "vision-arcade",
     "name": "Vision Arcade",
     "headline": "PLAY OUTSIDE THE BUTTONS.",
-    "description": "Inspired by the energy of real-world arcades, Vision Arcade turns your hands into the interface. It explores how movement, cameras, and interactive games can create experiences that feel more physical and engaging.",
+    "description": "Three browser arcade games that turn webcam hand tracking into basketball, punching and darts controls.",
     "stack": [
       "HTML",
       "CSS",

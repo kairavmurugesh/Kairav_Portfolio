@@ -142,9 +142,9 @@ if (foilStrength > 0.0) {
 `;
 
 const METALS = {
-  silver: { color: '#d9dce2', roughness: 0.16 },
-  gold: { color: '#e4b965', roughness: 0.2 },
-  graphite: { color: '#4d4f55', roughness: 0.28 }
+  silver: { color: '#dcdcdc', roughness: 0.16 },
+  gold: { color: '#bcbcbc', roughness: 0.2 },
+  graphite: { color: '#4f4f4f', roughness: 0.28 }
 };
 
 const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
@@ -297,7 +297,7 @@ const buildBandGeometry = count => {
 
 const buildEnvironment = renderer => {
   const scene = new THREE.Scene();
-  scene.background = new THREE.Color(0.035, 0.035, 0.04);
+  scene.background = new THREE.Color(0.035, 0.035, 0.035);
   const geometry = new THREE.PlaneGeometry(1, 1);
   const materials = [];
   const panel = (intensity, position, scale, rotation = 0) => {
@@ -836,7 +836,7 @@ const Lanyard = ({
       roughness: 0.68,
       sheen: 1,
       sheenRoughness: 0.42,
-      sheenColor: new THREE.Color(0.32, 0.32, 0.34),
+      sheenColor: new THREE.Color(0.32, 0.32, 0.32),
       side: THREE.DoubleSide
     });
 

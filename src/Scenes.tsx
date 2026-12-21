@@ -1,8 +1,8 @@
 import { useLayoutEffect, useRef, useState, type PointerEvent } from 'react'
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
-import { ArrowLeft, ArrowRight, Focus, Workflow, Layers3 } from 'lucide-react'
-import { journey, exploring } from './data/profile'
+import { ArrowLeft, ArrowRight } from 'lucide-react'
+import { journey } from './data/profile'
 import { Reveal } from './Motion'
 
 gsap.registerPlugin(ScrollTrigger)
@@ -58,41 +58,111 @@ export function Timeline() {
   </div>
 }
 
-const diagrams = [
-  { icon: Focus, steps: ['Camera', 'Gesture', 'Action'] },
-  { icon: Workflow, steps: ['Input', 'Model', 'Useful output'] },
-  { icon: Layers3, steps: ['Problem', 'Prototype', 'Feedback'] },
-]
-export function Workbench() {
-  const [active, setActive] = useState(0)
-  const item = exploring[active]
-  const { icon: Icon, steps } = diagrams[active]
-  return <div className="workbench">
-    <div className="workbench-options" role="group" aria-label="Exploration topics">{exploring.map((topic, i) => <button key={topic.title} type="button" aria-pressed={active === i} aria-controls="exploration-detail" onClick={() => setActive(i)}><span className="mono">0{i + 1}</span>{topic.title}<ArrowRight size={17} /></button>)}</div>
-    <div className="workbench-display" id="exploration-detail" aria-live="polite"><Reveal key={item.title} immediate><Icon className="workbench-icon" size={62} strokeWidth={1} aria-hidden="true" /><h3>{item.title}</h3><p>{item.description}</p><ol className="workbench-flow">{steps.map(value => <li key={value}>{value}</li>)}</ol></Reveal></div>
-  </div>
-}
-
 export function useScrollScenes() {
   useLayoutEffect(() => {
     const media = gsap.matchMedia()
     media.add('(min-width: 800px) and (prefers-reduced-motion: no-preference)', () => {
       const scenes = [
-        ['#home', '.hero-intro', { yPercent: 5 }, 'top top', 'bottom top'],
-        ['#home', '.hero-portrait img', { yPercent: 8, scale: 1.035 }, 'top top', 'bottom top'],
-        ['#work', '.project-wall', { y: 36, scale: .985 }, 'top 94%', 'top 52%'],
-        ['#about', '.about-id', { y: -18 }, 'top 99%', 'top 52%'],
-        ['#about', '.about-prose', { x: 20, y: 15 }, 'top 94%', 'top 58%'],
-        ['#journey', '.radial-controls', { x: -32 }, 'top 95%', 'top 48%'],
-        ['#achievements', '.certificate-figure', { y: 46, rotate: -2 }, 'top 94%', 'top 37%'],
+        ['#journey', '.radial-controls', { y: 16 }, 'top 95%', 'top 48%'],
+        ['#achievements', '.certificate-figure', { y: 22 }, 'top 94%', 'top 37%'],
         ['#achievements', '.rank-figure', { y: 25, scale: .96 }, 'top 92%', 'top 50%'],
-        ['#exploring', '.workbench-display', { x: 35 }, 'top 95%', 'top 48%'],
-        ['#contact', '.contact-finale', { scale: .96, y: 26 }, 'top 96%', 'top 45%'],
       ] as const
       for (const [trigger, target, transform, start, end] of scenes) {
-        const options = { ease: 'none', scrollTrigger: { trigger, start, end, scrub: .45 } }
-        if (trigger === '#home') gsap.to(target, { ...transform, ...options })
-        else gsap.from(target, { ...transform, ...options })
+        gsap.from(target, { ...transform, ease: 'none', scrollTrigger: { trigger, start, end, scrub: .45 } })
+      }
+    })
+
+    media.add({ desktop: '(min-width: 800px)', mobile: '(max-width: 799px)', motion: '(prefers-reduced-motion: no-preference)' }, context => {
+      if (!context.conditions?.motion) return
+      const desktop = context.conditions.desktop
+      const handoff = document.querySelector<HTMLElement>('.hero-handoff')
+      const frame = handoff?.querySelector<HTMLElement>('.hero-handoff-frame')
+      const phrase = frame?.querySelector('h2')
+      if (!handoff || !frame || !phrase) return
+
+      // Hero separates into text and image planes as the philosophy scene approaches.
+      const hero = gsap.timeline({
+        defaults: { ease: 'none' },
+        scrollTrigger: { trigger: '#home', start: 0, endTrigger: handoff, end: 'top 27%', scrub: .18 },
+      })
+      hero.to('.hero-signature', { y: desktop ? 30 : 8, scale: desktop ? .91 : .97, transformOrigin: 'left center' }, 0)
+        .to('.hero-support', { y: desktop ? 20 : 8, opacity: .78 }, 0)
+        .to('.hero-portrait img', { yPercent: desktop ? 6 : 2, scale: desktop ? 1.17 : 1.05 }, 0)
+        .fromTo('.identity-hero .hero-portrait', { clipPath: 'inset(0% 0% 0% 0%)' },
+          { clipPath: desktop ? 'inset(4% 5% 7% 0%)' : 'inset(2% 2% 3% 2%)' }, 0)
+
+      // The fixed stage has a finite travel budget. The text itself remains a single text run.
+      handoff.dataset.scrollScene = ''
+      const edge = (direction: 'left' | 'right') => {
+        const viewport = frame.getBoundingClientRect()
+        const text = phrase.getBoundingClientRect()
+        const currentX = Number(gsap.getProperty(phrase, 'x'))
+        return direction === 'left'
+          ? viewport.left - (text.right - currentX) - 4
+          : viewport.right - (text.left - currentX) + 4
+      }
+      const stageStart = () => 'top top+=' + getComputedStyle(frame).top
+      const crossing = gsap.timeline({
+        scrollTrigger: {
+          trigger: handoff, start: stageStart,
+          end: () => '+=' + (handoff.offsetHeight - frame.offsetHeight),
+          scrub: true, invalidateOnRefresh: true,
+        },
+      })
+      crossing.fromTo(phrase, { x: () => edge('left') }, { x: () => -frame.clientWidth * .02, ease: 'power1.out', duration: .4 })
+        .to(phrase, { x: () => frame.clientWidth * .02, ease: 'none', duration: .2 })
+        .to(phrase, { x: () => edge('right'), ease: 'power1.in', duration: .4 })
+
+      // Keep each passage in flow. Animate its approach and release without hiding body copy.
+      const passages = document.querySelectorAll('.about-chapters article')
+      const identity = gsap.timeline({
+        defaults: { ease: 'none' },
+        scrollTrigger: { trigger: '#about', start: 'top 92%', end: 'top 39%', scrub: .2 },
+      })
+      identity.from('.about-main', { x: desktop ? -18 : 0, y: 18, opacity: .82 }, 0)
+        .from('.about-id', { y: desktop ? 38 : 0, opacity: .8 }, .08)
+
+      passages.forEach((passage, index) => {
+        const heading = passage.querySelector('h3')
+        const copy = passage.querySelector('.about-chapter-copy')
+        if (!heading || !copy) return
+        const scene = gsap.timeline({
+          defaults: { ease: 'none' },
+          scrollTrigger: { trigger: passage, start: 'top 94%', end: 'bottom 24%', scrub: .18 },
+        })
+        scene.fromTo(heading, { x: desktop ? (index % 2 === 0 ? -16 : 12) : 0, y: 12, opacity: .82 },
+          { x: 0, y: 0, opacity: 1, duration: .36 }, 0)
+          .fromTo(copy, { y: 18, opacity: .87 }, { y: 0, opacity: 1, duration: .34 }, .07)
+          .to(heading, { y: -8, opacity: .85, duration: .23 }, .77)
+      })
+
+      const work = gsap.timeline({
+        scrollTrigger: {
+          trigger: '#work', start: 'top 94%', endTrigger: '.project-row:first-child .project-row-media',
+          end: 'top 43%', scrub: .2,
+        },
+      })
+      work.fromTo('.project-row:first-child .project-visual', { clipPath: 'inset(11% 17% 11% 6%)' },
+        { clipPath: 'inset(0% 0% 0% 0%)', duration: .86, ease: 'power2.inOut' }, 0)
+        .from('.work-header', { y: 22, opacity: .78, duration: .58, ease: 'power2.out' }, .15)
+
+      const refresh = () => ScrollTrigger.refresh()
+      document.fonts.addEventListener('loadingdone', refresh)
+      return () => {
+        document.fonts.removeEventListener('loadingdone', refresh)
+        delete handoff.dataset.scrollScene
+      }
+    })
+
+    media.add('(prefers-reduced-motion: no-preference)', () => {
+      for (const selector of ['.about-band', '#work', '#journey']) {
+        const scene = document.querySelector(selector)
+        if (!scene) continue
+        gsap.from(scene, {
+          '--handoff': 0,
+          ease: 'none',
+          scrollTrigger: { trigger: scene, start: 'top 96%', end: 'top 64%', scrub: true },
+        })
       }
     })
     return () => media.revert()

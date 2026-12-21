@@ -1,37 +1,51 @@
 # Kairav G.M. — Engineering Portfolio
 
-The existing React, Vite and TypeScript application with a light editorial homepage, five engineering case studies, authentic demonstration media, and a verified academic certificate.
+> Every great idea begins with a simple why.
 
-## Run locally
+A personal portfolio documenting my exploration of computer vision, human-computer interaction, native iOS development and interactive software engineering.
 
-Use Node.js 20.19+ or 22.12+.
+**[Visit my live portfolio](https://kairav-portfolio.vercel.app)**
 
-```sh
+[![Portfolio Preview](./public/social-preview.jpg)](https://kairav-portfolio.vercel.app)
+
+## Selected Projects
+
+| Project | Concept |
+| --- | --- |
+| [Vision Driving](https://github.com/kairavmurugesh/vision-driving) | What if your hands were the controller? |
+| [AirRead](https://github.com/kairavmurugesh/airread) | Touchless is the new effortless. |
+| [Vision Arcade](https://github.com/kairavmurugesh/vision-arcade) | Play outside the buttons. |
+| KAI — Kinetic Audio Interface | Exploring hands-free audio interaction. |
+| KAI — Know And Improve | Your data. A clearer picture. |
+
+## Built With
+
+React · TypeScript · Vite · GSAP · Three.js · React Bits
+
+## Run Locally
+
+```bash
+git clone https://github.com/kairavmurugesh/Kairav_Portfolio.git
+cd Kairav_Portfolio
 npm ci
 npm run dev
 ```
 
-Validation and production preview:
+For a production build:
 
-```sh
-npm run lint
-npm run typecheck
+```bash
 npm run build
 npm run preview
 ```
 
-## Deploy when ready
+## Version History
 
-Set `VITE_SITE_URL` to the production HTTPS origin in `.env.production`, then run `npm run build`. Upload `dist/` to a static host that serves directory indexes and treats `404.html` as the error page. The build generates HTML for the homepage, the project index and each of the five case studies, plus canonical metadata and a sitemap when the origin is configured. The existing health case-study URL is `/projects/kai/`. The contact link defaults to the portfolio email and can be overridden with `VITE_CONTACT_EMAIL`.
+The original production portfolio is preserved under the `v1.0` Git tag.
 
-## Content and media
+## Connect
 
-- `src/data/projects.json` holds the approved project headlines and source-checked engineering content.
-- `src/CaseStudy.tsx` provides the scroll-controlled KAI showcase and the distinct browser simulations. The simulations are illustrative and the recordings show the actual products.
-- `public/images/projects/` holds the source-matched posters, recordings and KAI presentation boards. Sleep Target is explained from Swift source while a matching screen capture is pending.
-- `public/images/personal/` holds the formal portrait, tennis photography and fitness media. The About ID textures use the same formal portrait.
-- `public/images/academic-excellence.webp` is the optimized photo of the original Woxsen certificate. The homepage opens it with an accessible native dialog.
+[Portfolio](https://kairav-portfolio.vercel.app) · [LinkedIn](https://www.linkedin.com/in/kairav-murugesh-017403366/) · [GitHub](https://github.com/kairavmurugesh)
 
-## Media refinement
+---
 
-Journey includes the two-column Academic Excellence exhibit and a full-resolution certificate viewer. The original certificate photograph and tennis recording are preserved at their supplied locations. The website uses optimized WebP copies and a browser-ready H.264 edit of the tennis point. Skills leads into a standalone physical ID scene. Tennis and training use distinct editorial layouts and normal playback controls.
+Designed and developed by **Kairav G.M.**
